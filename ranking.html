@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>かむ Pay - ランキング</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4caf50">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css?v=20260928-theme18">
+<style>
+  .podium-wrap {
+    display: flex; align-items: flex-end; justify-content: center;
+    gap: 12px; margin: 10px 0 20px; padding: 12px 0 4px;
+  }
+    .rank-vip {
+    font-size: 0.65em;
+    font-weight: bold;
+    background: #111;
+    color: #ffd700;
+    border: 1px solid #b8952a;
+    border-radius: 5px;
+    padding: 2px 6px;
+    display: inline-block;
+  }
+  .podium-card {
+    flex: 1; max-width: 96px; position: relative;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .podium-crown { font-size: 1.35em; line-height: 1; }
+  .podium-rank { font-size: 0.85em; font-weight: bold; color: #666; }
+  .podium-icon {
+    width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+    border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); background: #eee;
+  }
+  .podium-icon-placeholder {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: #eee; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    display: flex; align-items: center; justify-content: center; font-size: 1.4em; color: #bbb;
+  }
+  .podium-name { font-weight: bold; color: #333; line-height: 1.35; word-break: break-word; text-align: center; font-size: 0.92em; }
+  .podium-balance { font-size: 0.82em; color: #666; }
+  .podium-vip {
+  font-size: 0.65em;
+  font-weight: bold;
+
+  background: #111;
+
+  color: #ffd700;
+
+  border: 1px solid #b8952a;
+  border-radius: 5px;
+
+  padding: 2px 6px;
+
+  display: inline-block;
+}
+  .podium-step { width: 100%; border-radius: 14px 14px 0 0; box-shadow: inset 0 1px 0 rgba(255,255,255,0.5); }
+  .podium-1 .podium-step { height: 118px; background: linear-gradient(180deg,#ffe082,#ffca28); }
+  .podium-2 .podium-step { height: 92px; background: linear-gradient(180deg,#eceff1,#b0bec5); }
+  .podium-3 .podium-step { height: 74px; background: linear-gradient(180deg,#d7a36d,#b87333); }
+  .podium-1 .podium-rank, .podium-1 .podium-name { color: #000000; }
+  .podium-2 .podium-rank, .podium-2 .podium-name { color: #000000; }
+  .podium-3 .podium-rank, .podium-3 .podium-name { color: #000000; }
+  .rank-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px; margin-bottom: 8px;
+    background: #f8faf8; border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .rank-icon { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: #eee; flex-shrink: 0; }
+  .rank-icon-placeholder {
+    width: 34px; height: 34px; border-radius: 50%; background: #eee;
+    display: flex; align-items: center; justify-content: center; font-size: 1.2em; color: #bbb; flex-shrink: 0;
+  }
+  .rank-num { min-width: 48px; font-weight: bold; color: #4caf50; }
+  .rank-name { flex: 1; text-align: left; color: #333; font-weight: bold; word-break: break-word; display: flex; align-items: center; gap: 6px; }
+  .rank-vip { font-size: 0.65em; font-weight: bold; background: linear-gradient(135deg,#b8952a,#ffd700,#b8952a); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; border:1px solid #b8952a; border-radius:3px; padding:1px 4px; }
+  .rank-balance { color: #666; font-size: 0.9em; white-space: nowrap; }
+  .report-btn {
+    width: auto; margin: 0; padding: 3px 6px; font-size: 0.75em;
+    background: none; box-shadow: none; color: #ccc; flex-shrink: 0;
+  }
+  .report-btn:hover { color: #e53935; transform: none; box-shadow: none; }
+  .back-link { display: block; text-align: center; margin-top: 16px; color: #4caf50; text-decoration: none; font-weight: bold; }
+  .back-link:hover { text-decoration: underline; }
+  @media(max-width:480px) {
+    .podium-wrap { gap: 8px; }
+    .podium-card { max-width: none; }
+    .podium-name { font-size: 0.88em; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <button class="menu-btn" onclick="toggleDrawer()">☰</button>
+  🏆 ランキング
+</header>
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-title">🏆 ランキング</div>
+  <a class="drawer-item" href="index.html">🏦 かむ Payに戻る</a>
+  <a class="drawer-item" href="ranking.html">🏆 ランキング</a>
+  <a class="drawer-item" href="titles.html">🎖️ 称号</a>
+  <a class="drawer-item" href="hoshiriwa.html">📦 ホシリワ</a>
+  <a class="drawer-item" href="Lottery.html">🎟️ 宝くじ</a>
+  <a class="drawer-item" href="kabuka.html">📈 株式市場</a>
+  <a class="drawer-item" href="blackjack.html">🃏 ブラックジャック</a>
+  <a class="drawer-item" href="shop.html">🛍️ ショップ</a>
+  <a class="drawer-item" href="setting.html">⚙️ 設定</a>
+  <div style="border-top: 1px solid #eee; margin: 8px 0;"></div>
+  <a class="drawer-item" href="https://docs.google.com/forms/d/e/1FAIpQLSdVE-ilXHqckrGAoMzBe3nqM5sUQzeh6QXSFtxdXZE1X7dWQA/viewform" target="_blank" rel="noopener noreferrer">🚨 通報フォーム</a>
+</div>
+<div class="container">
+  <h2 style="text-align:center;margin:0 0 16px;color:#333;">ランキング</h2>
+  <div id="rankingPodium"></div>
+  <div id="rankingList"><p style="text-align:center;color:#888;">読み込み中...</p></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, get, set } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyAeZ6-QBxkvWLeHG-N20pjxvIHe05OK6Oc",
+  authDomain: "simu-bank.firebaseapp.com",
+  databaseURL: "https://simu-bank-default-rtdb.firebaseio.com",
+  projectId: "simu-bank",
+  storageBucket: "simu-bank.firebasestorage.app",
+  messagingSenderId: "88269096434",
+  appId: "1:88269096434:web:c030c1e599c9dc92af576b"
+};
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const VIP_TYPES = ["1month", "3month", "12month"];
+function isVip(data) {
+  if (!data) return false;
+  if (data.premiumExpireAt) return data.premiumExpireAt > Date.now();
+  return VIP_TYPES.includes(data.premiumType) || data.isPremium === true || data.vip === true;
+}
+function iconHTML(data, size) {
+  if (data && data.icon) {
+    return `<img class="${size >= 44 ? 'podium-icon' : 'rank-icon'}" src="${data.icon}" onerror="this.style.display='none'">`;
+  }
+  return `<div class="${size >= 44 ? 'podium-icon-placeholder' : 'rank-icon-placeholder'}">👤</div>`;
+}
+function reportButtonHTML(name) {
+  const encodedName = encodeURIComponent(String(name));
+  return `<button class="report-btn" data-report-name="${encodedName}" onclick="reportIcon(decodeURIComponent(this.dataset.reportName))" title="アイコンを通報">🚩</button>`;
+}
+window.reportIcon = async function(name) {
+  const myName = localStorage.getItem("shimupay_user") || "anonymous";
+  if (!confirm(`${name} さんのアイコンを不適切として報告しますか？`)) return;
+  try {
+    await set(ref(db, `icon_reports/${name}/${myName}`), Date.now());
+    alert("報告しました。ご協力ありがとうございます。");
+  } catch (e) {
+    alert("報告に失敗しました");
+  }
+};
+const snap = await get(ref(db,"accounts"));
+const podium = document.getElementById("rankingPodium");
+const list = document.getElementById("rankingList");
+if(!snap.exists()) {
+  podium.innerHTML=""; list.innerHTML='<p style="text-align:center;color:#888;">ユーザーがいません</p>';
+} else {
+  const accounts = snap.val();
+  const sorted = Object.entries(accounts).sort((a,b)=>(b[1].balance||0)-(a[1].balance||0));
+  const top3 = sorted.slice(0,3);
+  const podiumOrder = [1,0,2].map(i=>top3[i]).filter(Boolean);
+  podium.innerHTML = top3.length ? `
+    <div class="podium-wrap">
+      ${podiumOrder.map(([name,data])=>{
+        const rank = sorted.findIndex(([n])=>n===name)+1;
+        const crown = rank===1?'<div class="podium-crown">👑</div>':'';
+
+        const isAdmin =
+          data.role === "admin" ||
+          data.isAdmin === true ||
+          data.admin === true;
+
+        let badges = [];
+        
+        if (isVip(data)) {
+          badges.push('<span class="podium-vip">VIP</span>');
+        }
+        
+        if (isAdmin) {
+          badges.push('<span class="admin-badge">運営</span>');
+        }
+
+const badge = badges.join(" ");
+        return `<div class="podium-card podium-${rank}">
+          ${crown}
+          <div class="podium-rank">${rank}位</div>
+          ${iconHTML(data, 44)}
+  <div class="podium-name">${name}</div>
+          <div class="podium-badges">${badge}</div>
+
+  <div class="podium-balance">${data.balance||0} かむ</div>
+  ${reportButtonHTML(name)}
+  <div class="podium-step"></div>
+</div>`;
+      }).join('')}
+    </div>` : '';
+  const others = sorted.slice(3);
+  list.innerHTML = others.length ? others.map(([name,data],i)=>{
+
+    const isAdmin =
+    data.role === "admin" ||
+    data.isAdmin === true ||
+    data.admin === true;
+
+    let badges = [];
+
+    if (isVip(data)) {
+      badges.push('<span class="podium-vip">VIP</span>');
+    }
+
+    if (isAdmin) {
+      badges.push('<span class="admin-badge">運営</span>');
+    }
+
+    const badge = badges.join(" ");
+
+    return `
+    <div class="rank-item">
+      <span class="rank-num">${i+4}位</span>
+      ${iconHTML(data, 34)}
+      <span class="rank-name">
+        ${name}
+        ${badge}
+      </span>
+      <span class="rank-balance">${data.balance||0} かむ</span>
+      ${reportButtonHTML(name)}
+    </div>`;
+  }).join('') : '<p style="text-align:center;color:#888;margin-top:8px;">4位以下のユーザーはいません</p>';
+
+}
+
+// ===== ドローワー関数 =====
+window.toggleDrawer = function() {
+  document.getElementById('drawer').classList.toggle('open');
+  document.getElementById('drawerOverlay').classList.toggle('open');
+};
+
+window.closeDrawer = function() {
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('drawerOverlay').classList.remove('open');
+};
+
+
+</script>
+<script src="theme.js?v=20260928-theme1"></script>
+</body>
+</html>

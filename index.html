@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>かむPay</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4caf50">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="かむPay">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css?v=20260928-theme18">
+</head>
+<body>
+<div id="restoreLoading">
+  <div class="spinner"></div>
+  <span class="spinner-text">読み込み中...</span>
+</div>
+<header>
+  <button class="menu-btn" onclick="toggleDrawer()">☰</button>
+  🏦 かむ Pay
+</header>
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-title">🏦 かむ Pay</div>
+  <a class="drawer-item" id="navRanking" data-setting-nav="ranking" href="ranking.html">🏆 ランキング</a>
+  <a class="drawer-item" id="navTitles" data-setting-nav="titles" href="titles.html">🎖️ 称号</a>
+  <a class="drawer-item" id="navHoshiriwa" data-setting-nav="hoshiriwa" href="hoshiriwa.html">📦 ホシリワ</a>
+  <a class="drawer-item" id="navLottery" data-setting-nav="lottery" href="Lottery.html">🎟️ 宝くじ</a>
+  <a class="drawer-item" id="navStock" data-setting-nav="stock" href="kabuka.html">📈 株式市場</a>
+  <a class="drawer-item" id="navBlackjack" data-setting-nav="blackjack" href="blackjack.html">🃏 ブラックジャック</a>
+  <a class="drawer-item" id="navShop" data-setting-nav="shop" href="shop.html">🛍️ ショップ</a>
+  <a class="drawer-item" href="setting.html">⚙️ 設定</a>
+  <div id="drawerDivider" style="border-top: 1px solid #eee; margin: 8px 0;"></div>
+  <a class="drawer-item" id="navReport" data-setting-nav="report" href="https://docs.google.com/forms/d/e/1FAIpQLSdVE-ilXHqckrGAoMzBe3nqM5sUQzeh6QXSFtxdXZE1X7dWQA/viewform" target="_blank" rel="noopener noreferrer">🚨 通報フォーム</a>
+  <button class="drawer-settings-btn" onclick="openSettings()">🎨 表示設定</button>
+</div>
+
+<!-- ログイン画面 -->
+<div class="container" id="loginScreen" style="display:none;">
+  <div class="auth-tabs">
+    <div class="auth-tab-indicator" id="tabIndicator"></div>
+    <button class="auth-tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">ログイン</button>
+    <button class="auth-tab-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')">アカウント作成</button>
+  </div>
+  <div class="auth-forms-wrapper" id="authFormsWrapper">
+    <div class="auth-form-panel" id="loginPanel">
+      <input type="text" id="loginName" placeholder="名前">
+      <input type="password" id="loginPass" placeholder="4桁のパスワード">
+      <br>
+      <button onclick="login()">ログイン</button>
+    </div>
+    <div class="auth-form-panel hidden-panel" id="registerPanel">
+      <input type="text" id="regName" placeholder="名前">
+      <input type="password" id="regPass" placeholder="4桁のパスワード">
+      <input type="password" id="regPassConfirm" placeholder="パスワード確認">
+      <br>
+      <button onclick="createAccount()">アカウントを作成</button>
+    </div>
+  </div>
+  <p id="loading" style="display:none;">処理中...</p>
+  <p id="message" style="color:red; margin:4px 0; font-size:0.9em;"></p>
+</div>
+
+<!-- ホーム画面 -->
+<div class="container" id="bankScreen" style="display:none;">
+
+  <!-- VIPカード(既にVIPの人向け) -->
+  <div class="vip-card" id="vipCard" style="display:none;">
+    <div class="vip-badge">VIP</div>
+    <div class="vip-sub">Premium Member</div>
+    <div class="vip-explanation">
+      ✦ 送金上限 30かむ<br>
+      ✦ ランキングにVIPバッジ表示
+    </div>
+    <div class="vip-since" id="vipSince"></div>
+  </div>
+
+  <!-- VIP誘導ボタン(VIPでない人向け) -->
+  <button class="btn-gold" id="premiumCta" style="display:none;" onclick="openVipPanel()">💎 VIPになる（お得なプランを見る）</button>
+
+  <!-- VIPパネル(上からスライド) -->
+  <div class="vip-panel-overlay" id="vipPanelOverlay" onclick="closeVipPanel()"></div>
+  <div class="vip-panel" id="vipPanel">
+    <button class="vip-panel-close" onclick="closeVipPanel()">✕</button>
+    <div class="vip-badge">VIP</div>
+    <div class="vip-sub">プレミアム会員になると<br>特典が解放されます</div>
+    <div class="vip-explanation">
+      送金上限が 10 → 30 かむ にアップ<br>
+      ランキングにVIPバッジが表示<br>
+      ホシリワで画像と文章を一緒に送れる
+    </div>
+    <button class="btn-gold" onclick="startTrialVip()">💠 1週間無料VIPトライアル</button>
+    <button class="btn-gold" onclick="subscribePremium()">💎 1ヶ月(30日間)VIP - 15かむ</button>
+    <button class="btn-gold" onclick="subscribePremium3Month()">💎 3ヶ月(90日間)VIP - 50かむ</button>
+    <button class="btn-gold" onclick="subscribePremium12Month()">💎 12ヶ月(365日間)VIP - 135かむ</button>
+    <p id="trialMsg" style="font-size:0.85em;margin-top:8px;min-height:18px;color:#666;"></p>
+    <p id="premiumMsg" style="font-size:0.85em;margin-top:8px;min-height:18px;color:red;"></p>
+  </div>
+
+  <div class="notice-card collapsible-card" id="noticeCard">
+    <h3 class="collapsible-heading">
+      <span>📢 お知らせ</span>
+      <button class="collapse-toggle" type="button" aria-expanded="true" aria-controls="noticeListWrap" onclick="toggleCollapsibleCard('noticeCard', 'noticeListWrap', this)">
+        <span class="collapse-toggle-label">閉じる</span><span class="collapse-icon" aria-hidden="true">⌃</span>
+      </button>
+    </h3>
+    <div class="collapsible-content" id="noticeListWrap">
+      <div id="noticeList"><p class="notice-empty">読み込み中...</p></div>
+    </div>
+  </div>
+  <div class="balance-card">
+    <div class="user-name" id="userName">ユーザー</div>
+    <div class="equipped-title" id="equippedTitle" style="display:none;"></div>
+    <div class="balance-label">残高</div>
+    <div>
+      <span class="balance-amount" id="balance">0</span>
+      <span class="balance-unit"> かむ</span>
+    </div>
+  </div>
+  <div class="home-title-card" id="homeTitleCard"></div>
+  <button class="bonus-btn" onclick="getLocationBonus()">登校ボーナスを受け取る</button>
+  <div class="action-card">
+    <h3>📨 送金申請</h3>
+    <input type="text" id="sendTo" placeholder="送る相手の名前">
+    <input type="number" id="sendAmount" placeholder="送る金額（最大10）">
+    <button onclick="sendMoney()">申請を送る</button>
+  </div>
+  <div class="action-card">
+    <h3>📬 受信した申請</h3>
+    <div id="pendingList"><p style="color:#aaa;font-size:0.85em;margin:0;">申請はありません</p></div>
+  </div>
+  <div class="action-card collapsible-card" id="historyCard">
+    <h3 class="collapsible-heading">
+      <span>📋 履歴</span>
+      <button class="collapse-toggle" type="button" aria-expanded="true" aria-controls="historyWrap" onclick="toggleCollapsibleCard('historyCard', 'historyWrap', this)">
+        <span class="collapse-toggle-label">閉じる</span><span class="collapse-icon" aria-hidden="true">⌃</span>
+      </button>
+    </h3>
+    <div class="collapsible-content" id="historyWrap">
+      <div id="history"></div>
+    </div>
+  </div>
+  <button class="btn-gold" onclick="location.href='ranking.html'">🏆 ランキングを見る</button>
+  <button class="btn-outline" onclick="location.href='titles.html'">🎖️ 称号を確認・装備する</button>
+  <button class="btn-page-hoshiriwa" onclick="location.href='hoshiriwa.html'">📦 ホシリワ</button>
+  <button class="btn-page-gold" onclick="location.href='Lottery.html'">🎟️ 宝くじ</button>
+  <button class="btn-page-red" onclick="location.href='kabuka.html'">📈 株価</button>
+  <button class="btn-page-shop" onclick="location.href='shop.html'">🛍️ ショップ</button>
+  <button class="btn-page-blackjack" onclick="location.href='blackjack.html'">🃏 ブラックジャック</button>
+  <button class="btn-outline" onclick="location.href='setting.html'">⚙️ 設定</button>
+  <button class="btn-danger" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdVE-ilXHqckrGAoMzBe3nqM5sUQzeh6QXSFtxdXZE1X7dWQA/viewform','_blank')">🚨 通報フォーム</button>
+  <p id="bankMessage" style="color:red; font-size:0.9em; margin:6px 0;"></p>
+</div>
+
+<!-- 設定パネル -->
+<div class="settings-overlay" id="settingsOverlay" onclick="closeSettings()"></div>
+<div class="settings-panel" id="settingsPanel" aria-hidden="true">
+  <button class="settings-close" onclick="closeSettings()" aria-label="設定を閉じる">✕</button>
+  <h2>⚙️ 設定</h2>
+  <p class="settings-subtitle">かむPayの表示を自分好みに変更できます</p>
+
+  <section class="settings-section">
+    <h3>🎨 テーマ</h3>
+    <select id="settingTheme" onchange="previewSettings()">
+      <option value="green">グリーン</option>
+      <option value="blue">ブルー</option>
+      <option value="purple">パープル</option>
+      <option value="dark">ダーク</option>
+    </select>
+  </section>
+
+  <section class="settings-section">
+    <h3>☰ サイドバー</h3>
+    <label class="settings-toggle"><span>🏆 ランキング</span><input type="checkbox" id="settingNavRanking" onchange="previewSettings()"><span class="toggle-ui"></span></label>
+    <label class="settings-toggle"><span>🎖️ 称号</span><input type="checkbox" id="settingNavTitles" onchange="previewSettings()"><span class="toggle-ui"></span></label>
+    <label class="settings-toggle"><span>📦 ホシリワ</span><input type="checkbox" id="settingNavHoshiriwa" onchange="previewSettings()"><span class="toggle-ui"></span></label>
+    <label class="settings-toggle"><span>🎟️ 宝くじ</span><input type="checkbox" id="settingNavLottery" onchange="previewSettings()"><span class="toggle-ui"></span></label>
+    <label class="settings-toggle"><span>📈 株式市場</span><input type="checkbox" id="settingNavStock" onchange="previewSettings()"><span class="toggle-ui"></span></label>
+    <label class="settings-toggle"><span>🃏 ブラックジャック</span><input type="checkbox" id="settingNavBlackjack" onchange="previewSettings()"><span class="toggle-ui"></span></label>
+    <label class="settings-toggle"><span>🛍️ ショップ</span><input type="checkbox" id="settingNavShop" onchange="previewSettings()"><span class="toggle-ui"></span></label>
+    <label class="settings-toggle"><span>🚨 通報フォーム</span><input type="checkbox" id="settingNavReport" onchange="previewSettings()"><span class="toggle-ui"></span></label>
+  </section>
+
+  <section class="settings-section">
+    <h3>🏠 ホーム画面</h3>
+    <label class="settings-toggle"><span>📢 お知らせ</span><input type="checkbox" id="settingHomeNotice" onchange="previewSettings()"><span class="toggle-ui"></span></label>
+    <label class="settings-toggle"><span>🎖️ 装備中の称号</span><input type="checkbox" id="settingHomeTitle" onchange="previewSettings()"><span class="toggle-ui"></span></label>
+    <label class="settings-toggle"><span>📋 履歴</span><input type="checkbox" id="settingHomeHistory" onchange="previewSettings()"><span class="toggle-ui"></span></label>
+  </section>
+
+  <button class="settings-save-btn" onclick="saveSettings()">設定を保存する</button>
+  <button class="settings-reset-btn" onclick="resetSettings()">初期設定に戻す</button>
+  <p class="settings-message" id="settingsMessage"></p>
+</div>
+
+<script type="module" src="index_shikumi.js"></script>
+<script src="theme.js?v=20260928-theme1"></script>
+</body>
+</html>

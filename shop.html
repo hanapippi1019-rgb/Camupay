@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>かむ Pay - ショップ</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4caf50">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css?v=20260928-theme18">
+<style>
+  .shop-header-card {
+    background: linear-gradient(135deg, #6a1b9a, #ab47bc);
+    border-radius: 16px; padding: 20px; margin-bottom: 14px;
+    color: white; text-align: center;
+    box-shadow: 0 6px 20px rgba(106,27,154,0.35);
+    position: relative; overflow: hidden;
+  }
+
+  .shop-header-card::before {
+    content: '🛍️'; position: absolute;
+    right: 16px; top: 16px; font-size: 2.5em; opacity: 0.2;
+  }
+  .shop-header-card .shop-title { font-size: 1.4em; font-weight: bold; margin-bottom: 4px; }
+  .shop-header-card .shop-sub { font-size: 0.85em; opacity: 0.8; }
+
+  .item-card {
+    background: white; border-radius: 14px;
+    padding: 16px; margin-bottom: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+  }
+  .item-card-top {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; margin-bottom: 8px;
+  }
+  .item-name { font-weight: bold; font-size: 1em; color: #222; margin-bottom: 3px; }
+  .item-seller { font-size: 0.78em; color: #888; }
+  .item-price { font-size: 1.2em; font-weight: bold; color: #6a1b9a; text-align: right; white-space: nowrap; }
+  .item-price span { font-size: 0.65em; color: #888; }
+  .item-desc { font-size: 0.85em; color: #666; margin-bottom: 10px; line-height: 1.5; }
+  .item-stock { font-size: 0.8em; color: #888; margin-bottom: 10px; }
+  .item-stock.low { color: #e53935; font-weight: bold; }
+  .item-stock.sold-out { color: #bbb; }
+  .item-actions { display: flex; gap: 8px; }
+  .btn-buy { flex: 1; background: linear-gradient(135deg, #6a1b9a, #ab47bc) !important; }
+  .btn-buy:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-delete-sm { width: auto !important; padding: 8px 14px !important; font-size: 0.85em !important; background: linear-gradient(135deg, #e53935, #ef5350) !important; margin: 0 !important; }
+  .btn-sm-gray { width: auto !important; padding: 8px 14px !important; font-size: 0.85em !important; background: linear-gradient(135deg, #78909c, #90a4ae) !important; margin: 0 !important; }
+
+  .tab-bar { display: flex; gap: 10px; margin-bottom: 18px; }
+  .tab-btn {
+    flex: 1; border: 1px solid #ddd; border-radius: 12px;
+    padding: 12px 0; color: #222 !important; background: #fafafa;
+    cursor: pointer; font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.9em; font-weight: bold; transition: all 0.2s;
+  }
+  .tab-btn.active {
+    color: white !important; border-color: transparent;
+    background: linear-gradient(135deg, #6a1b9a, #ab47bc);
+    box-shadow: 0 4px 12px rgba(106,27,154,0.3);
+  }
+  .tab-btn:hover { transform: translateY(-1px); }
+
+  .form-card { background: white; border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 3px 12px rgba(0,0,0,0.07); }
+  .form-card h3 { margin: 0 0 12px; font-size: 1em; color: #333; }
+  .form-card input, .form-card textarea { width: 100%; margin: 5px 0; text-align: left; box-sizing: border-box; }
+  .form-card textarea { min-height: 70px; }
+  .form-card button { width: 100%; margin: 10px 0 0; }
+
+  .modal-bg {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6); z-index: 300;
+    align-items: center; justify-content: center;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-box {
+    background: white; border-radius: 16px;
+    padding: 24px; width: 300px; max-width: 92%;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+  }
+  .modal-box h3 { margin: 0 0 8px; font-size: 1.05em; color: #333; }
+  .modal-info { font-size: 0.85em; color: #666; margin-bottom: 16px; line-height: 1.6; }
+  .modal-actions { display: flex; gap: 8px; }
+  .modal-actions button { flex: 1; }
+
+</style>
+</head>
+<body class="shop-page">
+
+<div id="restoreLoading">
+  <div class="spinner"></div>
+  <span class="spinner-text">読み込み中...</span>
+</div>
+
+<header>
+  <button class="menu-btn" onclick="toggleDrawer()">☰</button>
+  🛍️ ショップ
+</header>
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-title">🛍️ ショップ</div>
+  <div style="padding:12px 16px; border-bottom:1px solid #eee;">
+    <div id="userName" style="font-weight:bold;">-</div>
+    <div style="font-size:0.9em;color:#666;">所持金: <span id="userBalance">-</span> かむ</div>
+  </div>
+  <a class="drawer-item" href="index.html">🏦 かむ Payに戻る</a>
+  <a class="drawer-item" href="ranking.html">🏆 ランキング</a>
+  <a class="drawer-item" href="titles.html">🎖️ 称号</a>
+  <a class="drawer-item" href="hoshiriwa.html">📦 ホシリワ</a>
+  <a class="drawer-item" href="Lottery.html">🎟️ 宝くじ</a>
+  <a class="drawer-item" href="kabuka.html">📈 株式市場</a>
+  <a class="drawer-item" href="blackjack.html">🃏 ブラックジャック</a>
+  <a class="drawer-item" href="setting.html">⚙️ アイコン設定</a>
+  <a class="drawer-item" href="https://docs.google.com/forms/d/e/1FAIpQLSdVE-ilXHqckrGAoMzBe3nqM5sUQzeh6QXSFtxdXZE1X7dWQA/viewform" target="_blank" rel="noopener noreferrer">🚨 通報フォーム</a>
+</div>
+
+<div class="container" id="mainContent" style="display:none;">
+
+  <div class="shop-header-card">
+    <div class="shop-title">🛍️ かむフリマ</div>
+    <div class="shop-sub">かむを使って売買しよう</div>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" id="tabMarket" style="color:#ffffff !important;" onclick="showTab('market')">🛍️ マーケット</button>
+    <button class="tab-btn" id="tabSell" style="color:#222222 !important;" onclick="showTab('sell')">📦 出品する</button>
+    <button class="tab-btn" id="tabMine" style="color:#222222 !important;" onclick="showTab('mine')">🗂️ 自分の出品</button>
+  </div>
+
+  <!-- マーケット -->
+  <div id="tab-market">
+    <div id="itemList"><p class="empty-state">読み込み中...</p></div>
+  </div>
+
+  <!-- 出品する -->
+  <div id="tab-sell" style="display:none;">
+  <div class="form-card">
+    <h3>📦 商品を出品する</h3>
+    <input type="text" id="itemName" placeholder="商品名">
+    <textarea id="itemDesc" placeholder="商品の説明（どんなもの？受け渡し方法など）"></textarea>
+    <input type="number" id="itemPrice" placeholder="価格（かむ）" min="1">
+    <input type="number" id="itemStock" placeholder="在庫数" min="1">
+    
+    <div style="margin: 10px 0;">
+      <input type="file" id="itemImages" accept="image/*" multiple>
+      <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const imageInput = document.getElementById('itemImages');
+        if (!imageInput) return;
+        imageInput.addEventListener('change', () => {
+          const isVip = typeof window.shopIsVip === 'function' && window.shopIsVip();
+          const maxFiles = isVip ? 6 : 2;
+          if (imageInput.files.length > maxFiles) {
+            alert(`画像は${isVip ? 'VIP' : '通常ユーザー'}で最大${maxFiles}枚までです。`);
+            imageInput.value = '';
+          }
+        });
+      });
+      </script>
+    </div>
+
+    <button onclick="listItem()" style="background:linear-gradient(135deg,#6a1b9a,#ab47bc);">出品する</button>
+    <p id="sellMsg" style="font-size:0.85em;margin-top:8px;min-height:18px;color:red;"></p>
+  </div>
+</div>
+
+  <!-- 自分の出品 -->
+  <div id="tab-mine" style="display:none;">
+    <div id="myItemList"><p class="empty-state">読み込み中...</p></div>
+  </div>
+
+  <a href="index.html" style="display:block;text-align:center;margin-top:8px;color:#4caf50;font-weight:bold;text-decoration:none;">← ホームに戻る</a>
+
+</div>
+
+<div class="container" id="notLoggedIn" style="display:none;text-align:center;">
+  <p id="loginStateMessage" style="color:#aaa;">ログインしてください</p>
+  <a href="index.html" style="color:#4caf50;font-weight:bold;">← ホームに戻る</a>
+</div>
+
+<!-- 購入確認モーダル -->
+<div class="modal-bg" id="buyModal">
+  <div class="modal-box">
+    <h3 id="buyModalTitle">購入確認</h3>
+    <div class="modal-info" id="buyModalInfo"></div>
+    <div class="modal-actions">
+      <button onclick="closeBuyModal()" style="background:linear-gradient(135deg,#78909c,#90a4ae);">キャンセル</button>
+      <button id="buyConfirmBtn" onclick="confirmBuy()" style="background:linear-gradient(135deg,#6a1b9a,#ab47bc);">購入する</button>
+    </div>
+    <p id="buyMsg" style="font-size:0.85em;margin-top:8px;min-height:18px;color:red;"></p>
+  </div>
+</div>
+
+<script type="module" src="shop_shikumi.js?v=20260929-tabs1"></script>
+<script src="theme.js?v=20260928-theme1"></script>
+</body>
+</html>

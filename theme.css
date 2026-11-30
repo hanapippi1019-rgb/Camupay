@@ -1,0 +1,865 @@
+:root {
+  --theme-main: #4caf50;
+  --theme-dark: #43a047;
+  --theme-light: #66bb6a;
+  --theme-soft: #e8f5e9;
+  --theme-page: #f0f2f5;
+  --theme-card: #ffffff;
+  --theme-text: #333333;
+}
+
+body[data-theme="blue"] {
+  --theme-main: #1e88e5;
+  --theme-dark: #1565c0;
+  --theme-light: #42a5f5;
+  --theme-soft: #e3f2fd;
+}
+
+body[data-theme="purple"] {
+  --theme-main: #8e24aa;
+  --theme-dark: #6a1b9a;
+  --theme-light: #ab47bc;
+  --theme-soft: #f3e5f5;
+}
+
+body[data-theme="dark"] {
+  --theme-page: #1b1e24;
+  --theme-card: #252a32;
+  --theme-text: #eeeeee;
+  background: var(--theme-page) !important;
+  color: var(--theme-text);
+}
+
+body[data-theme="blue"] header,
+body[data-theme="purple"] header,
+body[data-theme="dark"] header {
+  background: linear-gradient(135deg, var(--theme-dark), var(--theme-light)) !important;
+}
+
+body[data-theme="blue"] .drawer-title,
+body[data-theme="purple"] .drawer-title,
+body[data-theme="dark"] .drawer-title {
+  color: var(--theme-main) !important;
+}
+
+body[data-theme="blue"] .drawer-settings-btn,
+body[data-theme="purple"] .drawer-settings-btn,
+body[data-theme="dark"] .drawer-settings-btn {
+  color: var(--theme-main) !important;
+  border-color: var(--theme-soft) !important;
+  background: var(--theme-soft) !important;
+}
+
+body[data-theme="blue"] .spinner,
+body[data-theme="purple"] .spinner,
+body[data-theme="dark"] .spinner {
+  border-top-color: var(--theme-main) !important;
+}
+
+body[data-theme="blue"] input:focus,
+body[data-theme="blue"] textarea:focus,
+body[data-theme="purple"] input:focus,
+body[data-theme="purple"] textarea:focus,
+body[data-theme="dark"] input:focus,
+body[data-theme="dark"] textarea:focus {
+  border-color: var(--theme-main) !important;
+}
+
+body[data-theme="blue"] .balance-card,
+body[data-theme="blue"] .wallet-card,
+body[data-theme="purple"] .balance-card,
+body[data-theme="purple"] .wallet-card,
+body[data-theme="dark"] .balance-card,
+body[data-theme="dark"] .wallet-card {
+  background: linear-gradient(135deg, var(--theme-dark), var(--theme-light)) !important;
+}
+
+body[data-theme="blue"] .container,
+body[data-theme="purple"] .container,
+body[data-theme="dark"] .container,
+body[data-theme="blue"] .card,
+body[data-theme="purple"] .card,
+body[data-theme="dark"] .card,
+body[data-theme="blue"] .company-card,
+body[data-theme="purple"] .company-card,
+body[data-theme="dark"] .company-card {
+  background: var(--theme-card);
+  color: var(--theme-text);
+}
+
+body[data-theme="dark"] .drawer {
+  background: #252a32 !important;
+}
+
+body[data-theme="dark"] .drawer-item {
+  color: #eeeeee !important;
+  border-color: #444b55 !important;
+}
+
+body[data-theme="dark"] .drawer-item:hover {
+  background: #303640 !important;
+}
+
+body[data-theme="blue"] button:not(.btn-gold):not(.btn-gray):not(.btn-danger):not(.btn-blue):not(.btn-red-s):not(.auth-tab-btn):not(.collapse-toggle):not(.settings-close):not(.menu-btn):not(.report-btn),
+body[data-theme="purple"] button:not(.btn-gold):not(.btn-gray):not(.btn-danger):not(.btn-blue):not(.btn-red-s):not(.auth-tab-btn):not(.collapse-toggle):not(.settings-close):not(.menu-btn):not(.report-btn),
+body[data-theme="dark"] button:not(.btn-gold):not(.btn-gray):not(.btn-danger):not(.btn-blue):not(.btn-red-s):not(.auth-tab-btn):not(.collapse-toggle):not(.settings-close):not(.menu-btn):not(.report-btn) {
+  background: linear-gradient(135deg, var(--theme-dark), var(--theme-light)) !important;
+}
+
+body[data-theme="dark"] .company-card-name,
+body[data-theme="dark"] .holding-name,
+body[data-theme="dark"] .card h3,
+body[data-theme="dark"] .modal-box h3,
+body[data-theme="dark"] .rank-name,
+body[data-theme="dark"] .podium-name {
+  color: #eeeeee !important;
+}
+
+/* ===== テーマ別の可読性調整 ===== */
+body[data-theme="dark"] .container,
+body[data-theme="dark"] .card,
+body[data-theme="dark"] .company-card,
+body[data-theme="dark"] .form-card,
+body[data-theme="dark"] .table-card,
+body[data-theme="dark"] .modal-box,
+body[data-theme="dark"] .action-card,
+body[data-theme="dark"] .notice-card,
+body[data-theme="dark"] .private-panel,
+body[data-theme="dark"] .rank-item {
+  background: #252a32 !important;
+  color: #f1f5f9 !important;
+}
+
+body[data-theme="dark"] input,
+body[data-theme="dark"] textarea,
+body[data-theme="dark"] select,
+body[data-theme="dark"] .tab-btn:not(.active) {
+  background: #303640 !important;
+  color: #f1f5f9 !important;
+  border-color: #5b6572 !important;
+}
+
+body[data-theme="dark"] input::placeholder,
+body[data-theme="dark"] textarea::placeholder {
+  color: #aeb8c4 !important;
+}
+
+body[data-theme="dark"] .company-card-name,
+body[data-theme="dark"] .holding-name,
+body[data-theme="dark"] .item-name,
+body[data-theme="dark"] .card h3,
+body[data-theme="dark"] .form-card h3,
+body[data-theme="dark"] .table-card h3,
+body[data-theme="dark"] .modal-box h3,
+body[data-theme="dark"] .rank-name,
+body[data-theme="dark"] .podium-name,
+body[data-theme="dark"] .podium-rank,
+body[data-theme="dark"] .settings-section h3 {
+  color: #f1f5f9 !important;
+}
+
+body[data-theme="dark"] .company-card-updated,
+body[data-theme="dark"] .company-card-price span,
+body[data-theme="dark"] .holding-detail,
+body[data-theme="dark"] .item-seller,
+body[data-theme="dark"] .item-desc,
+body[data-theme="dark"] .item-stock,
+body[data-theme="dark"] .exchange-rate-note,
+body[data-theme="dark"] .modal-price-info,
+body[data-theme="dark"] .modal-cost,
+body[data-theme="dark"] .card p.sub,
+body[data-theme="dark"] .empty-state,
+body[data-theme="dark"] .rule-note,
+body[data-theme="dark"] .file-hint,
+body[data-theme="dark"] .rank-balance,
+body[data-theme="dark"] .podium-balance,
+body[data-theme="dark"] .drawer-user div {
+  color: #cbd5e1 !important;
+}
+
+body[data-theme="dark"] .private-panel {
+  border-color: #536b59 !important;
+}
+
+body[data-theme="dark"] .private-invite-row {
+  background: #304936 !important;
+  color: #e8f5e9 !important;
+}
+
+body[data-theme="dark"] .private-invite-row strong,
+body[data-theme="dark"] .private-room-status {
+  color: #a5d6a7 !important;
+}
+
+body[data-theme="dark"] .btn-outline {
+  background: #303640 !important;
+  color: #90caf9 !important;
+  border-color: #90caf9 !important;
+}
+
+body[data-theme="dark"] .settings-toggle,
+body[data-theme="dark"] .settings-subtitle,
+body[data-theme="dark"] .settings-message,
+body[data-theme="dark"] .icon-msg {
+  color: #cbd5e1 !important;
+}
+
+body[data-theme="dark"] .post-title,
+body[data-theme="dark"] .post-desc,
+body[data-theme="dark"] .post-meta,
+body[data-theme="dark"] .applicant-row span,
+body[data-theme="dark"] .title-message,
+body[data-theme="dark"] .title-summary {
+  color: #dbe4ee !important;
+}
+
+/* 青・紫テーマでも本文を濃く保ち、薄いテーマ色を文字に使わない */
+body[data-theme="blue"] .drawer-item,
+body[data-theme="purple"] .drawer-item,
+body[data-theme="blue"] .company-card-name,
+body[data-theme="purple"] .company-card-name,
+body[data-theme="blue"] .card h3,
+body[data-theme="purple"] .card h3,
+body[data-theme="blue"] .form-card h3,
+body[data-theme="purple"] .form-card h3 {
+  color: #263238 !important;
+}
+
+body[data-theme="blue"] .drawer-title,
+body[data-theme="purple"] .drawer-title,
+body[data-theme="blue"] .rank-num,
+body[data-theme="purple"] .rank-num {
+  color: var(--theme-dark) !important;
+}
+
+/* ===== 残っていたページ固有部分の可読性調整 ===== */
+body[data-theme="dark"] .post-item,
+body[data-theme="dark"] .item-card,
+body[data-theme="dark"] .title-card,
+body[data-theme="dark"] .title-equipped-card,
+body[data-theme="dark"] .result-box,
+body[data-theme="dark"] .auth-tabs,
+body[data-theme="dark"] .auth-tab-indicator,
+body[data-theme="dark"] .applicant-list,
+body[data-theme="dark"] .submission-box {
+  background: #252a32 !important;
+  border-color: #4b5563 !important;
+  color: #f1f5f9 !important;
+}
+
+body[data-theme="dark"] .post-item,
+body[data-theme="dark"] .item-card,
+body[data-theme="dark"] .title-card {
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.24) !important;
+}
+
+body[data-theme="dark"] .auth-tab-btn,
+body[data-theme="dark"] .collapse-toggle,
+body[data-theme="dark"] .settings-close,
+body[data-theme="dark"] .report-btn {
+  background: transparent !important;
+  color: #cbd5e1 !important;
+  border-color: #5b6572 !important;
+}
+
+body[data-theme="dark"] .auth-tab-btn.active,
+body[data-theme="dark"] .collapse-toggle,
+body[data-theme="dark"] .report-btn:hover {
+  color: #90caf9 !important;
+}
+
+body[data-theme="dark"] .auth-tab-indicator {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28) !important;
+}
+
+body[data-theme="dark"] .applicant-row,
+body[data-theme="dark"] .notice-item,
+body[data-theme="dark"] .history-item,
+body[data-theme="dark"] .lottery-history-item,
+body[data-theme="dark"] .odds-row,
+body[data-theme="dark"] .private-player-item {
+  border-color: #46505c !important;
+}
+
+body[data-theme="dark"] .post-title,
+body[data-theme="dark"] .item-name,
+body[data-theme="dark"] .title-name,
+body[data-theme="dark"] .title-rarity-label,
+body[data-theme="dark"] .action-card h3,
+body[data-theme="dark"] .table-card h3,
+body[data-theme="dark"] .form-card h3,
+body[data-theme="dark"] .modal-box h3,
+body[data-theme="dark"] .settings-panel h2,
+body[data-theme="dark"] .notice-date,
+body[data-theme="dark"] .notice-body,
+body[data-theme="dark"] .odds-rank,
+body[data-theme="dark"] .result-amount {
+  color: #f1f5f9 !important;
+}
+
+body[data-theme="dark"] .post-desc,
+body[data-theme="dark"] .post-meta,
+body[data-theme="dark"] .applicant-row span,
+body[data-theme="dark"] .item-seller,
+body[data-theme="dark"] .item-desc,
+body[data-theme="dark"] .item-stock,
+body[data-theme="dark"] .modal-info,
+body[data-theme="dark"] .lottery-history-item,
+body[data-theme="dark"] .odds-prob,
+body[data-theme="dark"] .title-summary,
+body[data-theme="dark"] .title-condition,
+body[data-theme="dark"] .title-genre,
+body[data-theme="dark"] .title-progress-row,
+body[data-theme="dark"] .title-status,
+body[data-theme="dark"] .title-none,
+body[data-theme="dark"] .title-locked,
+body[data-theme="dark"] .title-coming-soon,
+body[data-theme="dark"] .icon-preview-placeholder {
+  color: #cbd5e1 !important;
+}
+
+body[data-theme="dark"] .btn-gray-sm {
+  background: #303640 !important;
+  color: #dbe4ee !important;
+  border-color: #5b6572 !important;
+}
+
+body[data-theme="dark"] .icon-preview-placeholder,
+body[data-theme="dark"] .podium-icon-placeholder,
+body[data-theme="dark"] .rank-icon-placeholder {
+  background: #303640 !important;
+  border-color: #5b6572 !important;
+}
+
+body[data-theme="dark"] .private-player-list,
+body[data-theme="dark"] .private-panel p,
+body[data-theme="dark"] .rule-note,
+body[data-theme="dark"] #loading,
+body[data-theme="dark"] .spinner-text,
+body[data-theme="dark"] .empty-state,
+body[data-theme="dark"] #restoreLoading {
+  color: #cbd5e1 !important;
+}
+
+body[data-theme="dark"] .private-panel,
+body[data-theme="dark"] .private-invite-row {
+  background: #304936 !important;
+}
+
+body[data-theme="dark"] .status-open,
+body[data-theme="dark"] .tag.product {
+  background: #304936 !important;
+  color: #a5d6a7 !important;
+}
+
+body[data-theme="dark"] .status-assigned {
+  background: #263b53 !important;
+  color: #90caf9 !important;
+}
+
+body[data-theme="dark"] .status-submitted {
+  background: #4a3826 !important;
+  color: #ffb74d !important;
+}
+
+body[data-theme="dark"] .status-done {
+  background: #3b414b !important;
+  color: #dbe4ee !important;
+}
+
+body[data-theme="dark"] .reward-badge,
+body[data-theme="dark"] .tag.request {
+  background: #4a2f32 !important;
+  color: #ffb4ab !important;
+}
+
+body[data-theme="dark"] .item-price,
+body[data-theme="dark"] .item-price span,
+body[data-theme="dark"] .odds-amount,
+body[data-theme="dark"] .holding-val,
+body[data-theme="dark"] .holding-profit.positive {
+  color: #a5d6a7 !important;
+}
+
+body[data-theme="dark"] .holding-profit.negative {
+  color: #ff8a80 !important;
+}
+
+body[data-theme="dark"] .holding-profit.unknown {
+  color: #cbd5e1 !important;
+}
+
+body[data-theme="dark"] .home-title-label,
+body[data-theme="dark"] .home-title-name,
+body[data-theme="dark"] .title-equipped-label,
+body[data-theme="dark"] .title-equipped-name,
+body[data-theme="dark"] .title-card.unlocked .title-status {
+  color: #ffe082 !important;
+}
+
+body[data-theme="dark"] .bulk-result-row.win,
+body[data-theme="dark"] .result-rank.rank-3,
+body[data-theme="dark"] .result-rank.rank-4 {
+  color: #a5d6a7 !important;
+}
+
+body[data-theme="dark"] .result-win {
+  background: #304936 !important;
+  color: #a5d6a7 !important;
+}
+
+body[data-theme="dark"] .result-lose {
+  background: #4a2f32 !important;
+  color: #ffb4ab !important;
+}
+
+body[data-theme="dark"] .result-push {
+  background: #3b414b !important;
+  color: #dbe4ee !important;
+}
+
+body[data-theme="dark"] #actionMsg,
+body[data-theme="dark"] #betMsg,
+body[data-theme="dark"] #drawMsg,
+body[data-theme="dark"] #sellMsg,
+body[data-theme="dark"] #buyMsg,
+body[data-theme="dark"] #postMsg,
+body[data-theme="dark"] #iconMsg,
+body[data-theme="dark"] #premiumMsg,
+body[data-theme="dark"] #bankMessage {
+  color: #ff8a80 !important;
+}
+
+body[data-theme="dark"] .result-sub,
+body[data-theme="dark"] .result-rank.rank-7,
+body[data-theme="dark"] .result-rank.rank-lose {
+  color: #cbd5e1 !important;
+}
+
+/* インライン指定で残っている薄い文字色もダークテーマでは読みやすくする */
+body[data-theme="dark"] [style*="color:#aaa"],
+body[data-theme="dark"] [style*="color: #aaa"],
+body[data-theme="dark"] [style*="color:#999"],
+body[data-theme="dark"] [style*="color: #999"],
+body[data-theme="dark"] [style*="color:#888"],
+body[data-theme="dark"] [style*="color: #888"],
+body[data-theme="dark"] [style*="color:#666"],
+body[data-theme="dark"] [style*="color: #666"],
+body[data-theme="dark"] [style*="color:#555"],
+body[data-theme="dark"] [style*="color: #555"],
+body[data-theme="dark"] [style*="color:#333"],
+body[data-theme="dark"] [style*="color: #333"] {
+  color: #dbe4ee !important;
+}
+
+/* 青・紫テーマの本文・補助文も薄くなりすぎないようにする */
+body[data-theme="blue"] .post-title,
+body[data-theme="purple"] .post-title,
+body[data-theme="blue"] .item-name,
+body[data-theme="purple"] .item-name,
+body[data-theme="blue"] .title-name,
+body[data-theme="purple"] .title-name,
+body[data-theme="blue"] .action-card h3,
+body[data-theme="purple"] .action-card h3,
+body[data-theme="blue"] .table-card h3,
+body[data-theme="purple"] .table-card h3,
+body[data-theme="blue"] .form-card h3,
+body[data-theme="purple"] .form-card h3 {
+  color: #263238 !important;
+}
+
+body[data-theme="blue"] .post-desc,
+body[data-theme="purple"] .post-desc,
+body[data-theme="blue"] .item-desc,
+body[data-theme="purple"] .item-desc,
+body[data-theme="blue"] .modal-info,
+body[data-theme="purple"] .modal-info,
+body[data-theme="blue"] .title-condition,
+body[data-theme="purple"] .title-condition,
+body[data-theme="blue"] .title-summary,
+body[data-theme="purple"] .title-summary {
+  color: #455a64 !important;
+}
+
+body[data-theme="blue"] .post-meta,
+body[data-theme="purple"] .post-meta,
+body[data-theme="blue"] .item-seller,
+body[data-theme="purple"] .item-seller,
+body[data-theme="blue"] .item-stock,
+body[data-theme="purple"] .item-stock,
+body[data-theme="blue"] .odds-prob,
+body[data-theme="purple"] .odds-prob {
+  color: #607d8b !important;
+}
+
+body[data-theme="blue"] .drawer-user,
+body[data-theme="purple"] .drawer-user,
+body[data-theme="blue"] .drawer-user div,
+body[data-theme="purple"] .drawer-user div {
+  color: #37474f !important;
+}
+
+/* 明るいテーマでも補助文が薄くなりすぎないようにする */
+body:not([data-theme="dark"]) .spinner-text,
+body:not([data-theme="dark"]) .file-hint,
+body:not([data-theme="dark"]) .empty-state,
+body:not([data-theme="dark"]) .notice-empty,
+body:not([data-theme="dark"]) .company-card-updated,
+body:not([data-theme="dark"]) .holding-detail,
+body:not([data-theme="dark"]) .item-seller,
+body:not([data-theme="dark"]) .item-stock,
+body:not([data-theme="dark"]) .odds-prob,
+body:not([data-theme="dark"]) .post-meta,
+body:not([data-theme="dark"]) .title-summary,
+body:not([data-theme="dark"]) .title-status,
+body:not([data-theme="dark"]) .title-genre,
+body:not([data-theme="dark"]) .title-progress-row,
+body:not([data-theme="dark"]) .title-none,
+body:not([data-theme="dark"]) .title-locked,
+body:not([data-theme="dark"]) .podium-rank,
+body:not([data-theme="dark"]) .podium-balance,
+body:not([data-theme="dark"]) .rank-balance {
+  color: #546e7a !important;
+}
+
+body:not([data-theme="dark"]) #rankingList > p,
+body:not([data-theme="dark"]) #notLoggedIn > p,
+body:not([data-theme="dark"]) #loginStateMessage {
+  color: #546e7a !important;
+}
+
+/* 非ダークテーマは文字色だけ白にする（背景・レイアウトは変更しない） */
+body[data-theme="green"] *,
+body[data-theme="blue"] *,
+body[data-theme="purple"] * {
+  color: #ffffff !important;
+}
+
+body[data-theme="green"] *::placeholder,
+body[data-theme="blue"] *::placeholder,
+body[data-theme="purple"] *::placeholder {
+  color: #ffffff !important;
+}
+
+/* 白いカード・パネル上だけ文字を黒に戻す */
+body[data-theme="green"] .drawer,
+body[data-theme="blue"] .drawer,
+body[data-theme="purple"] .drawer,
+body[data-theme="green"] .drawer *,
+body[data-theme="blue"] .drawer *,
+body[data-theme="purple"] .drawer *,
+body[data-theme="green"] .notice-card,
+body[data-theme="blue"] .notice-card,
+body[data-theme="purple"] .notice-card,
+body[data-theme="green"] .notice-card *,
+body[data-theme="blue"] .notice-card *,
+body[data-theme="purple"] .notice-card *,
+body[data-theme="green"] .action-card,
+body[data-theme="blue"] .action-card,
+body[data-theme="purple"] .action-card,
+body[data-theme="green"] .action-card *,
+body[data-theme="blue"] .action-card *,
+body[data-theme="purple"] .action-card *,
+body[data-theme="green"] .company-card,
+body[data-theme="blue"] .company-card,
+body[data-theme="purple"] .company-card,
+body[data-theme="green"] .company-card *,
+body[data-theme="blue"] .company-card *,
+body[data-theme="purple"] .company-card *,
+body[data-theme="green"] .form-card,
+body[data-theme="blue"] .form-card,
+body[data-theme="purple"] .form-card,
+body[data-theme="green"] .form-card *,
+body[data-theme="blue"] .form-card *,
+body[data-theme="purple"] .form-card *,
+body[data-theme="green"] .table-card,
+body[data-theme="blue"] .table-card,
+body[data-theme="purple"] .table-card,
+body[data-theme="green"] .table-card *,
+body[data-theme="blue"] .table-card *,
+body[data-theme="purple"] .table-card *,
+body[data-theme="green"] .item-card,
+body[data-theme="blue"] .item-card,
+body[data-theme="purple"] .item-card,
+body[data-theme="green"] .item-card *,
+body[data-theme="blue"] .item-card *,
+body[data-theme="purple"] .item-card *,
+body[data-theme="green"] .post-item,
+body[data-theme="blue"] .post-item,
+body[data-theme="purple"] .post-item,
+body[data-theme="green"] .post-item *,
+body[data-theme="blue"] .post-item *,
+body[data-theme="purple"] .post-item *,
+body[data-theme="green"] .rank-item,
+body[data-theme="blue"] .rank-item,
+body[data-theme="purple"] .rank-item,
+body[data-theme="green"] .rank-item *,
+body[data-theme="blue"] .rank-item *,
+body[data-theme="purple"] .rank-item *,
+body[data-theme="green"] .title-card,
+body[data-theme="blue"] .title-card,
+body[data-theme="purple"] .title-card,
+body[data-theme="green"] .title-card *,
+body[data-theme="blue"] .title-card *,
+body[data-theme="purple"] .title-card *,
+body[data-theme="green"] .title-equipped-card,
+body[data-theme="blue"] .title-equipped-card,
+body[data-theme="purple"] .title-equipped-card,
+body[data-theme="green"] .title-equipped-card *,
+body[data-theme="blue"] .title-equipped-card *,
+body[data-theme="purple"] .title-equipped-card *,
+body[data-theme="green"] .home-title-card,
+body[data-theme="blue"] .home-title-card,
+body[data-theme="purple"] .home-title-card,
+body[data-theme="green"] .home-title-card *,
+body[data-theme="blue"] .home-title-card *,
+body[data-theme="purple"] .home-title-card *,
+body[data-theme="green"] .modal-box,
+body[data-theme="blue"] .modal-box,
+body[data-theme="purple"] .modal-box,
+body[data-theme="green"] .modal-box *,
+body[data-theme="blue"] .modal-box *,
+body[data-theme="purple"] .modal-box *,
+body[data-theme="green"] .result-box,
+body[data-theme="blue"] .result-box,
+body[data-theme="purple"] .result-box,
+body[data-theme="green"] .result-box *,
+body[data-theme="blue"] .result-box *,
+body[data-theme="purple"] .result-box *,
+body[data-theme="green"] .settings-panel,
+body[data-theme="blue"] .settings-panel,
+body[data-theme="purple"] .settings-panel,
+body[data-theme="green"] .settings-panel *,
+body[data-theme="blue"] .settings-panel *,
+body[data-theme="purple"] .settings-panel *,
+body[data-theme="green"] .private-panel,
+body[data-theme="blue"] .private-panel,
+body[data-theme="purple"] .private-panel,
+body[data-theme="green"] .private-panel *,
+body[data-theme="blue"] .private-panel *,
+body[data-theme="purple"] .private-panel *,
+body[data-theme="green"] .applicant-list,
+body[data-theme="blue"] .applicant-list,
+body[data-theme="purple"] .applicant-list,
+body[data-theme="green"] .applicant-list *,
+body[data-theme="blue"] .applicant-list *,
+body[data-theme="purple"] .applicant-list *,
+body[data-theme="green"] .submission-box,
+body[data-theme="blue"] .submission-box,
+body[data-theme="purple"] .submission-box,
+body[data-theme="green"] .submission-box *,
+body[data-theme="blue"] .submission-box *,
+body[data-theme="purple"] .submission-box * {
+  color: #222222 !important;
+}
+
+body[data-theme="green"] input,
+body[data-theme="blue"] input,
+body[data-theme="purple"] input,
+body[data-theme="green"] textarea,
+body[data-theme="blue"] textarea,
+body[data-theme="purple"] textarea,
+body[data-theme="green"] select,
+body[data-theme="blue"] select,
+body[data-theme="purple"] select,
+body[data-theme="green"] input::placeholder,
+body[data-theme="blue"] input::placeholder,
+body[data-theme="purple"] input::placeholder,
+body[data-theme="green"] textarea::placeholder,
+body[data-theme="blue"] textarea::placeholder,
+body[data-theme="purple"] textarea::placeholder {
+  color: #222222 !important;
+}
+
+body[data-theme="green"] .tab-btn:not(.active),
+body[data-theme="blue"] .tab-btn:not(.active),
+body[data-theme="purple"] .tab-btn:not(.active),
+body[data-theme="green"] .btn-gray-sm,
+body[data-theme="blue"] .btn-gray-sm,
+body[data-theme="purple"] .btn-gray-sm,
+body[data-theme="green"] .auth-tab-btn,
+body[data-theme="blue"] .auth-tab-btn,
+body[data-theme="purple"] .auth-tab-btn,
+body[data-theme="green"] .collapse-toggle,
+body[data-theme="blue"] .collapse-toggle,
+body[data-theme="purple"] .collapse-toggle,
+body[data-theme="green"] .btn-outline,
+body[data-theme="blue"] .btn-outline,
+body[data-theme="purple"] .btn-outline,
+body[data-theme="green"] .settings-close,
+body[data-theme="blue"] .settings-close,
+body[data-theme="purple"] .settings-close,
+body[data-theme="green"] .home-title-link,
+body[data-theme="blue"] .home-title-link,
+body[data-theme="purple"] .home-title-link,
+body[data-theme="green"] .btn-title-clear,
+body[data-theme="blue"] .btn-title-clear,
+body[data-theme="purple"] .btn-title-clear {
+  color: #222222 !important;
+}
+
+body[data-theme="green"] #notLoggedIn,
+body[data-theme="blue"] #notLoggedIn,
+body[data-theme="purple"] #notLoggedIn,
+body[data-theme="green"] #notLoggedIn *,
+body[data-theme="blue"] #notLoggedIn *,
+body[data-theme="purple"] #notLoggedIn *,
+body[data-theme="green"] #loginScreen #message,
+body[data-theme="blue"] #loginScreen #message,
+body[data-theme="purple"] #loginScreen #message,
+body[data-theme="green"] #loginScreen #loading,
+body[data-theme="blue"] #loginScreen #loading,
+body[data-theme="purple"] #loginScreen #loading,
+body[data-theme="green"] #rankingList > p,
+body[data-theme="blue"] #rankingList > p,
+body[data-theme="purple"] #rankingList > p,
+body[data-theme="green"] .podium-card,
+body[data-theme="blue"] .podium-card,
+body[data-theme="purple"] .podium-card {
+  color: #222222 !important;
+}
+
+body[data-theme="green"] .podium-card *,
+body[data-theme="blue"] .podium-card *,
+body[data-theme="purple"] .podium-card * {
+  color: #222222 !important;
+}
+
+body[data-theme="green"] .podium-vip,
+body[data-theme="blue"] .podium-vip,
+body[data-theme="purple"] .podium-vip,
+body[data-theme="green"] .rank-vip,
+body[data-theme="blue"] .rank-vip,
+body[data-theme="purple"] .rank-vip {
+  color: #ffd700 !important;
+  -webkit-text-fill-color: #ffd700 !important;
+}
+
+/* 色付き背景のボタンとブラックジャックのカード文字は白のまま */
+body[data-theme="green"] button:not(.btn-outline):not(.collapse-toggle):not(.settings-close):not(.drawer-settings-btn):not(.home-title-link):not(.btn-title-clear):not(.btn-gray-sm):not(.auth-tab-btn):not(.report-btn):not(.settings-reset-btn),
+body[data-theme="blue"] button:not(.btn-outline):not(.collapse-toggle):not(.settings-close):not(.drawer-settings-btn):not(.home-title-link):not(.btn-title-clear):not(.btn-gray-sm):not(.auth-tab-btn):not(.report-btn):not(.settings-reset-btn),
+body[data-theme="purple"] button:not(.btn-outline):not(.collapse-toggle):not(.settings-close):not(.drawer-settings-btn):not(.home-title-link):not(.btn-title-clear):not(.btn-gray-sm):not(.auth-tab-btn):not(.report-btn):not(.settings-reset-btn),
+body[data-theme="green"] button:not(.btn-outline):not(.collapse-toggle):not(.settings-close):not(.drawer-settings-btn):not(.home-title-link):not(.btn-title-clear):not(.btn-gray-sm):not(.auth-tab-btn):not(.report-btn):not(.settings-reset-btn) *,
+body[data-theme="blue"] button:not(.btn-outline):not(.collapse-toggle):not(.settings-close):not(.drawer-settings-btn):not(.home-title-link):not(.btn-title-clear):not(.btn-gray-sm):not(.auth-tab-btn):not(.report-btn):not(.settings-reset-btn) *,
+body[data-theme="purple"] button:not(.btn-outline):not(.collapse-toggle):not(.settings-close):not(.drawer-settings-btn):not(.home-title-link):not(.btn-title-clear):not(.btn-gray-sm):not(.auth-tab-btn):not(.report-btn):not(.settings-reset-btn) * {
+  color: #ffffff !important;
+}
+
+body[data-theme="green"] .card,
+body[data-theme="blue"] .card,
+body[data-theme="purple"] .card,
+body[data-theme="green"] .card *,
+body[data-theme="blue"] .card *,
+body[data-theme="purple"] .card * {
+  color: #222222 !important;
+}
+
+body[data-theme="green"] .card.back,
+body[data-theme="blue"] .card.back,
+body[data-theme="purple"] .card.back {
+  color: transparent !important;
+}
+
+/* ホームの操作ボタンはテーマ色の背景＋白文字にする */
+body[data-theme="green"] #bankScreen .btn-outline,
+body[data-theme="blue"] #bankScreen .btn-outline,
+body[data-theme="purple"] #bankScreen .btn-outline {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, var(--theme-dark), var(--theme-light)) !important;
+  border-color: transparent !important;
+}
+
+/* ホームのショップ移動ボタンは白文字にする */
+body[data-theme="green"] #bankScreen .btn-page-shop,
+body[data-theme="blue"] #bankScreen .btn-page-shop,
+body[data-theme="purple"] #bankScreen .btn-page-shop {
+  color: #ffffff !important;
+}
+
+/* フリマ画面の見出し・タブは黒文字にする */
+body[data-theme="green"].shop-page .tab-btn:not(.active),
+body[data-theme="blue"].shop-page .tab-btn:not(.active),
+body[data-theme="purple"].shop-page .tab-btn:not(.active) {
+  color: #222222 !important;
+}
+
+body[data-theme="green"] .shop-header-card .shop-title,
+body[data-theme="blue"] .shop-header-card .shop-title,
+body[data-theme="purple"] .shop-header-card .shop-title,
+body[data-theme="green"] .shop-header-card .shop-sub,
+body[data-theme="blue"] .shop-header-card .shop-sub,
+body[data-theme="purple"] .shop-header-card .shop-sub {
+  color: #ffffff !important;
+}
+
+body[data-theme="green"].shop-page .tab-bar .tab-btn:not(.active),
+body[data-theme="blue"].shop-page .tab-bar .tab-btn:not(.active),
+body[data-theme="purple"].shop-page .tab-bar .tab-btn:not(.active) {
+  color: #222222 !important;
+}
+
+body[data-theme="green"].shop-page .tab-btn.active,
+body[data-theme="blue"].shop-page .tab-btn.active,
+body[data-theme="purple"].shop-page .tab-btn.active {
+  color: #ffffff !important;
+}
+
+/* ショップ画面はテーマ属性に関係なく、選択状態で文字色を固定する */
+body.shop-page .tab-btn:not(.active) {
+  color: #222222 !important;
+}
+
+body.shop-page .tab-btn.active {
+  color: #ffffff !important;
+}
+
+/* ブラックジャックの負け表示を濃い赤にする */
+body[data-theme="green"] .result-lose,
+body[data-theme="blue"] .result-lose,
+body[data-theme="purple"] .result-lose {
+  background: #ffcdd2 !important;
+  color: #b71c1c !important;
+}
+
+body[data-theme="dark"] .result-lose {
+  background: #5f1118 !important;
+  color: #ff5252 !important;
+}
+
+/* ブラックジャックの結果ボックスの背景色 */
+body[data-theme="green"] .result-win,
+body[data-theme="blue"] .result-win,
+body[data-theme="purple"] .result-win {
+  background: #43a047 !important;
+  color: #ffffff !important;
+}
+
+body[data-theme="green"] .result-lose,
+body[data-theme="blue"] .result-lose,
+body[data-theme="purple"] .result-lose {
+  background: #d32f2f !important;
+  color: #ffffff !important;
+}
+
+body[data-theme="dark"] .result-win {
+  background: #1b5e20 !important;
+  color: #ffffff !important;
+}
+
+body[data-theme="dark"] .result-lose {
+  background: #7f1d1d !important;
+  color: #ffffff !important;
+}
+
+/* ブラックジャック（21点）の黄色い結果ボックス */
+body[data-theme="green"] .result-blackjack,
+body[data-theme="blue"] .result-blackjack,
+body[data-theme="purple"] .result-blackjack {
+  background: linear-gradient(135deg, #f9a825, #ffd54f) !important;
+  color: #4e342e !important;
+}
+
+body[data-theme="dark"] .result-blackjack {
+  background: linear-gradient(135deg, #b8860b, #f9a825) !important;
+  color: #fff8e1 !important;
+}

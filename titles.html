@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>かむPay - 称号</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4caf50">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css?v=20260928-theme18">
+</head>
+<body>
+<div id="restoreLoading">
+  <div class="spinner"></div>
+  <span class="spinner-text">読み込み中...</span>
+</div>
+
+<header>
+  <button class="menu-btn" onclick="toggleDrawer()">☰</button>
+  🎖️ 称号
+</header>
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-title">🎖️ 称号</div>
+  <a class="drawer-item" href="index.html">🏦 かむ Payに戻る</a>
+  <a class="drawer-item" href="ranking.html">🏆 ランキング</a>
+  <a class="drawer-item" href="hoshiriwa.html">📦 ホシリワ</a>
+  <a class="drawer-item" href="kabuka.html">📈 株式市場</a>
+  <a class="drawer-item" href="Lottery.html">🎟️ 宝くじ</a>
+  <a class="drawer-item" href="blackjack.html">🃏 ブラックジャック</a>
+  <a class="drawer-item" href="shop.html">🛍️ ショップ</a>
+  <a class="drawer-item" href="setting.html">⚙️ アイコン設定</a>
+</div>
+
+<div class="container title-container" id="mainContent" style="display:none;">
+  <div class="title-hero">
+    <div class="title-hero-icon">🏅</div>
+    <div class="title-hero-heading">称号コレクション</div>
+    <div class="title-hero-sub">条件を達成した称号から、好きな1つを装備できます</div>
+  </div>
+
+  <div class="title-equipped-card" id="equippedCard"></div>
+  <div class="title-summary" id="titleSummary"></div>
+  <p class="title-message" id="titleMessage"></p>
+  <div id="titleList"></div>
+  <a class="back-link" href="index.html">← ホームに戻る</a>
+</div>
+
+<div class="container" id="notLoggedIn" style="display:none;text-align:center;">
+  <p style="color:#aaa;">ログインしてください</p>
+  <a class="back-link" href="index.html">← ホームに戻る</a>
+</div>
+
+<script type="module" src="titles_shikumi.js"></script>
+<script src="theme.js?v=20260928-theme1"></script>
+</body>
+</html>

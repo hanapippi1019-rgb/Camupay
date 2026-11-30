@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>かむ 株式市場</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css?v=20260928-theme18">
+<style>
+  /* ===== 株式市場専用スタイル ===== */
+  .wallet-card {
+    background: linear-gradient(135deg, #1a237e, #283593);
+    border-radius: 16px; padding: 20px; margin-bottom: 14px;
+    color: white; position: relative; overflow: hidden;
+    box-shadow: 0 6px 20px rgba(26,35,126,0.4);
+    display: flex; gap: 10px;
+  }
+  .wallet-item { flex: 1; text-align: center; }
+  .wallet-label { font-size: 0.78em; opacity: 0.75; margin-bottom: 4px; }
+  .wallet-amount { font-size: 1.5em; font-weight: bold; }
+  .wallet-unit { font-size: 0.7em; opacity: 0.8; }
+  .wallet-divider { width: 1px; background: rgba(255,255,255,0.2); }
+
+  /* 企業カード */
+  .company-card {
+    background: white; border-radius: 14px;
+    padding: 16px; margin-bottom: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+  }
+  .company-card-top {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; margin-bottom: 10px;
+  }
+  .company-card-name { font-weight: bold; font-size: 1em; color: #222; margin-bottom: 3px; }
+  .company-card-updated { font-size: 0.72em; color: #aaa; }
+  .company-card-price {
+    font-size: 1.2em; font-weight: bold; color: #1e88e5;
+    text-align: right; white-space: nowrap;
+  }
+  .company-card-price span { font-size: 0.65em; color: #888; }
+  .company-card-actions { display: flex; gap: 8px; }
+
+  /* ミニグラフ */
+  .mini-chart { position: relative; height: 36px; margin-bottom: 10px; }
+  .mini-chart svg { width: 100%; height: 100%; }
+  .mini-line-chart polyline { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .mini-line-chart.up polyline { stroke: #ef5350; }
+  .mini-line-chart.down polyline { stroke: #42a5f5; }
+  .mini-line-chart.same polyline { stroke: #ccc; }
+  .mini-line-chart.up circle { fill: #ef5350; }
+  .mini-line-chart.down circle { fill: #42a5f5; }
+  .mini-line-chart.same circle { fill: #ccc; }
+  .mini-line-chart circle { opacity: 0.9; }
+
+  /* 保有株 */
+  .holding-row {
+    display: flex; align-items: center; padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .holding-row:last-child { border-bottom: none; }
+  .holding-info { flex: 1; }
+  .holding-name { font-weight: bold; font-size: 0.92em; color: #333; }
+  .holding-detail { font-size: 0.78em; color: #888; margin-top: 2px; }
+  .holding-val { font-weight: bold; color: #4caf50; font-size: 0.92em; }
+  .holding-profit { font-size: 0.78em; font-weight: bold; margin-top: 4px; }
+  .holding-profit.positive { color: #2e7d32; }
+  .holding-profit.negative { color: #c62828; }
+  .holding-profit.unknown { color: #888; font-weight: normal; }
+
+  /* 換金所 */
+  .exchange-rate-note {
+    text-align: center; font-size: 0.85em; color: #888;
+    margin-bottom: 14px;
+  }
+  .exchange-arrow { text-align: center; font-size: 1.4em; color: #4caf50; margin: 4px 0; }
+
+  /* モーダル */
+  .modal-bg {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55); z-index: 300;
+    align-items: center; justify-content: center;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-box {
+    background: white; border-radius: 16px;
+    padding: 24px; width: 320px; max-width: 92%;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+  }
+  .modal-box h3 { margin: 0 0 6px; color: #333; font-size: 1.05em; }
+  .modal-price-info { font-size: 0.88em; color: #666; margin-bottom: 14px; }
+  .modal-cost { font-size: 0.85em; color: #888; margin: 6px 0 12px; min-height: 20px; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 4px; }
+
+  /* カード汎用 */
+  .card {
+    background: white; border-radius: 14px;
+    padding: 18px 20px; margin-bottom: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07); text-align: left;
+  }
+  .card h3 { margin: 0 0 12px; font-size: 1em; color: #333; }
+  .card input { width: 100%; margin: 5px 0; text-align: left; box-sizing: border-box; }
+  .card button { width: 100%; margin: 8px 0 0; }
+  .card p.sub { font-size: 0.82em; color: #888; margin: 0 0 10px; }
+
+  .btn-blue { background: linear-gradient(135deg, #1e88e5, #42a5f5) !important; box-shadow: 0 2px 6px rgba(30,136,229,0.3) !important; }
+  .btn-red-s { background: linear-gradient(135deg, #e53935, #ef5350) !important; box-shadow: 0 2px 6px rgba(229,57,53,0.3) !important; }
+  .btn-sm { padding: 8px 14px !important; font-size: 0.88em !important; width: auto !important; margin: 0 !important; min-height: unset !important; }
+
+  .tab-bar { display: flex; gap: 10px; margin-bottom: 18px; }
+  .tab-btn {
+    flex: 1; min-width: 0; border: 1px solid #dfe7ec; border-radius: 12px;
+    padding: 12px 0; color: #222 !important; background: #fdfefe; cursor: pointer;
+    transition: color .25s ease, border-color .25s ease, transform .2s ease, background .35s ease;
+  }
+  .tab-btn:hover { border-color: #b7d7ed; transform: translateY(-1px); }
+  .tab-btn.active {
+    color: #fff !important; border-color: transparent;
+    background: linear-gradient(135deg, #1e88e5, #42a5f5);
+    box-shadow: 0 6px 18px rgba(30,136,229,0.18);
+  }
+
+  .empty-state { color: #aaa; font-size: 0.85em; margin: 0; }
+  #mainContent { padding: 0 0 20px; }
+
+</style>
+</head>
+<body>
+
+<div id="restoreLoading">
+  <div class="spinner"></div>
+  <span class="spinner-text">読み込み中...</span>
+</div>
+
+<header>
+  <button class="menu-btn" onclick="toggleDrawer()">☰</button>
+  📈 株式市場
+</header>
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-title">📈 株式市場</div>
+  <div class="drawer-user" style="padding:12px 16px; border-bottom:1px solid #eee;">
+    <div id="userName" style="font-weight:bold;">-</div>
+    <div style="font-size:0.9em;color:#666;">所持金: <span id="userBalance">-</span> かむ</div>
+  </div>
+  <a class="drawer-item" href="index.html">🏦 かむ Payに戻る</a>
+  <a class="drawer-item" href="ranking.html">🏆 ランキング</a>
+  <a class="drawer-item" href="titles.html">🎖️ 称号</a>
+  <a class="drawer-item" href="hoshiriwa.html">📦 ホシリワ</a>
+  <a class="drawer-item" href="Lottery.html">🎟️ 宝くじ</a>
+  <a class="drawer-item" href="blackjack.html">🃏 ブラックジャック</a>
+  <a class="drawer-item" href="shop.html">🛍️ ショップ</a>
+  <a class="drawer-item" href="setting.html">⚙️ アイコン設定</a>
+  <div style="border-top: 1px solid #eee; margin: 8px 0;"></div>
+  <a class="drawer-item" href="https://forms.gle/3knWjZZchVdiuYZH6" target="_blank" rel="noopener noreferrer">🚨 通報フォーム</a>
+</div>
+
+<div id="mainContent" class="container" style="display:none;">
+
+  <div class="wallet-card">
+    <div class="wallet-item">
+      <div class="wallet-label">かむ残高</div>
+      <div class="wallet-amount" id="walletKamu">0</div>
+      <div class="wallet-unit">かむ</div>
+    </div>
+    <div class="wallet-divider"></div>
+    <div class="wallet-item">
+      <div class="wallet-label">投資用の円</div>
+      <div class="wallet-amount" id="walletYen">0</div>
+      <div class="wallet-unit">円</div>
+    </div>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" style="color:#ffffff !important;" onclick="showTab('market')">📊 市場</button>
+    <button class="tab-btn" style="color:#222222 !important;" onclick="showTab('exchange')">💱 換金所</button>
+    <button class="tab-btn" style="color:#222222 !important;" onclick="showTab('holdings')">💼 保有株</button>
+  </div>
+
+  <!-- ===== 市場 ===== -->
+  <div id="tab-market">
+    <div id="companyList"><p class="empty-state">読み込み中...</p></div>
+  </div>
+
+  <!-- ===== 換金所 ===== -->
+  <div id="tab-exchange" style="display:none;">
+    <div class="card">
+      <h3>💱 換金所</h3>
+      <p class="sub">株の売買には「円」を使います。かむと円は 1かむ＝10,000円 で両替できます。</p>
+    </div>
+
+    <div class="card">
+      <h3>かむ → 円</h3>
+      <input type="number" id="toYenAmount" placeholder="両替するかむの数" min="1">
+      <button class="btn-blue" onclick="exchangeToYen()">円に両替する</button>
+      <p id="toYenMsg" style="font-size:0.85em;margin-top:8px;min-height:18px;color:red;"></p>
+    </div>
+
+    <div class="exchange-arrow">⇅</div>
+
+    <div class="card">
+      <h3>円 → かむ</h3>
+      <input type="number" id="toKamuAmount" placeholder="両替する円の額" min="1">
+      <button class="btn-blue" onclick="exchangeToKamu()">かむに両替する</button>
+      <p class="sub" style="margin-top:6px;">10,000円に満たない端数は円のまま財布に残ります。</p>
+      <p id="toKamuMsg" style="font-size:0.85em;margin-top:2px;min-height:18px;color:red;"></p>
+    </div>
+  </div>
+
+  <!-- ===== 保有株 ===== -->
+  <div id="tab-holdings" style="display:none;">
+    <div class="card">
+      <h3>💼 保有している株</h3>
+      <p class="sub">「今売ると + / -」は、平均取得価格と現在価格から計算しています。</p>
+      <div id="holdingsList"><p class="empty-state">読み込み中...</p></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="container" id="notLoggedIn" style="display:none;text-align:center;">
+  <p style="color:#aaa;">ログインしてください</p>
+  <a href="index.html" style="color:#4caf50;font-weight:bold;">← ホームへ戻る</a>
+</div>
+
+<!-- 売買モーダル -->
+<div class="modal-bg" id="tradeModal">
+  <div class="modal-box">
+    <h3 id="tradeTitle"></h3>
+    <div class="modal-price-info" id="tradeInfo"></div>
+    <input type="number" id="tradeAmount" placeholder="株数(100株単位)" min="100" step="100" style="width:100%;box-sizing:border-box;margin:0 0 4px;">
+    <div class="modal-cost" id="tradeCost"></div>
+    <div class="modal-actions">
+      <button onclick="closeModal()" style="flex:1;background:linear-gradient(135deg,#78909c,#90a4ae);">キャンセル</button>
+      <button id="tradeConfirmBtn" style="flex:1;"></button>
+    </div>
+    <p id="tradeMsg" style="font-size:0.85em;margin-top:8px;min-height:18px;color:red;"></p>
+  </div>
+</div>
+
+<script type="module" src="kabuka_shikumi.js?v=20260929-tabs1"></script>
+<script src="theme.js?v=20260928-theme1"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>かむ Pay - 設定</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4caf50">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css?v=20260928-theme18">
+<style>
+  .icon-preview-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: 10px; }
+  .icon-preview {
+    width: 120px; height: 120px; border-radius: 50%;
+    object-fit: cover; background: #eee; border: 3px solid #4caf50;
+  }
+  .icon-preview-placeholder {
+    width: 120px; height: 120px; border-radius: 50%;
+    background: #eee; border: 3px solid #ddd;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3em; color: #bbb;
+  }
+  .file-hint { font-size: 0.8em; color: #888; margin: 4px 0 10px; }
+  .icon-actions { display: flex; gap: 8px; width: 100%; }
+  .icon-actions button { flex: 1; margin: 0; }
+</style>
+</head>
+<body>
+
+<div id="restoreLoading">
+  <div class="spinner"></div>
+  <span class="spinner-text">読み込み中...</span>
+</div>
+
+<header>
+  <button class="menu-btn" onclick="toggleDrawer()">☰</button>
+  ⚙️ 設定
+</header>
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-title">⚙️ 設定</div>
+  <a class="drawer-item" href="index.html">🏦 かむ Payに戻る</a>
+  <a class="drawer-item" href="ranking.html">🏆 ランキング</a>
+  <a class="drawer-item" href="titles.html">🎖️ 称号</a>
+  <a class="drawer-item" href="hoshiriwa.html">📦 ホシリワ</a>
+  <a class="drawer-item" href="Lottery.html">🎟️ 宝くじ</a>
+  <a class="drawer-item" href="kabuka.html">📈 株式市場</a>
+  <a class="drawer-item" href="blackjack.html">🃏 ブラックジャック</a>
+  <a class="drawer-item" href="shop.html">🛍️ ショップ</a>
+  <div style="border-top: 1px solid #eee; margin: 8px 0;"></div>
+  <a class="drawer-item" href="https://docs.google.com/forms/d/e/1FAIpQLSdVE-ilXHqckrGAoMzBe3nqM5sUQzeh6QXSFtxdXZE1X7dWQA/viewform" target="_blank" rel="noopener noreferrer">🚨 通報フォーム</a>
+</div>
+
+<div id="mainContent" class="container" style="display:none;">
+
+  <div class="action-card">
+    <h3>🖼️ アイコン</h3>
+    <div class="icon-preview-wrap">
+      <img id="iconPreview" class="icon-preview" style="display:none;">
+      <div id="iconPlaceholder" class="icon-preview-placeholder">👤</div>
+      <input type="file" id="iconFile" accept="image/*">
+      <p class="file-hint">選んだ画像は自動で正方形に切り抜かれ、丸く表示されます。</p>
+      <div class="icon-actions">
+        <button onclick="saveIcon()">この画像を保存</button>
+        <button class="btn-gray" onclick="removeIcon()">アイコンを削除</button>
+      </div>
+    </div>
+    <p id="iconMsg" style="font-size:0.85em;margin-top:6px;min-height:18px;color:red;text-align:center;"></p>
+  </div>
+
+  <div class="action-card">
+    <h3>👤 アカウント情報</h3>
+    <p style="font-size:0.9em;color:#555;margin:0;">ユーザー名: <b id="userName">-</b></p>
+  </div>
+
+  <a href="index.html" style="display:block;text-align:center;margin-top:8px;color:#4caf50;font-weight:bold;text-decoration:none;">← ホームに戻る</a>
+
+</div>
+
+<div class="container" id="notLoggedIn" style="display:none;text-align:center;">
+  <p style="color:#aaa;">ログインしてください</p>
+  <a href="index.html" style="color:#4caf50;font-weight:bold;">← ホームへ戻る</a>
+</div>
+
+<script type="module" src="setting_shikumi.js?v=20260927-settings1"></script>
+<script src="theme.js?v=20260928-theme1"></script>
+</body>
+</html>
